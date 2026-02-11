@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Jawaban Dut</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: #fff0f5;
+    font-family: Arial;
+    margin: 0;
+    padding: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 100vh;
+}
+
+.box {
+    background: white;
+    padding: 20px;
+    width: 360px;
+
+    border-radius: 20px;
+    box-shadow: 0 0 15px rgba(255, 182, 193, 0.4);
+}
+
+h2 {
+    color: #ff6f91;
+    text-align: center;
+}
+
+.card {
+    background: #fff7fa;
+    border: 2px solid #ffb6c1;
+    border-radius: 15px;
+
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+.waktu {
+    font-size: 12px;
+    color: #ff6f91;
+}
+
+.pesan {
+    margin-top: 5px;
+    white-space: pre-wrap;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>Isi Kepala Dut 🧠💌</h2>
+
+    <div id="list">Loading dulu ya...</div>
+</div>
+
+<script>
+fetch('/lihat')
+.then(r => r.json())
+.then(data => {
+
+    let html = "";
+
+    data.reverse().forEach(d => {
+        html += `
+        <div class="card">
+            <div class="waktu">${d.waktu}</div>
+            <div class="pesan">${d.pesan}</div>
+        </div>
+        `;
+    });
+
+    document.getElementById("list").innerHTML = html || "Belum ada curhatan dut 😼";
+});
+</script>
+
+</body>
+</html>

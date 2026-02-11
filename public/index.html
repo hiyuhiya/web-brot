@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CATATAN HATI SEORANG GENDUT</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: #fff0f5;
+    font-family: Arial;
+    margin: 0;
+    padding: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 100vh;
+}
+
+.box {
+    background: white;
+    padding: 20px;
+    width: 340px;
+
+    border-radius: 20px;
+    box-shadow: 0 0 15px rgba(255, 182, 193, 0.4);
+
+    text-align: center;
+}
+
+h2 {
+    color: #ff6f91;
+    margin-top: 5px;
+}
+
+textarea {
+    width: 100%;
+    height: 120px;
+
+    border-radius: 15px;
+    border: 2px solid #ffb6c1;
+
+    padding: 10px;
+    outline: none;
+    resize: none;
+}
+
+button {
+    background: #ff8fab;
+    border: none;
+
+    padding: 10px 20px;
+    border-radius: 20px;
+
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ff6f91;
+}
+
+#notif {
+    margin-top: 10px;
+    color: #ff6f91;
+    font-size: 13px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+    <h2>CATATAN HATI SEORANG GENDUT</h2>
+
+    <textarea id="pesan" placeholder="Tulis apa aja dut..."></textarea>
+
+    <br><br>
+
+    <button onclick="kirim()">Kirim ke Brot</button>
+
+    <p id="notif"></p>
+</div>
+
+<script>
+function kirim() {
+    let p = document.getElementById("pesan").value;
+
+    fetch('/jawab', {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ pesan: p })
+    });
+
+    document.getElementById("notif").innerText =
+        "Udah kekirim. Nanti aku baca";
+}
+</script>
+
+</body>
+</html>
